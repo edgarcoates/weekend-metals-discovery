@@ -85,6 +85,17 @@ Gold's R² was 0.68 on the 24 weekends before CME's 1-ounce contract went 24/7 a
 
 `live.py` turns the fit into a Sunday-night forecast: where each metal should reopen, with the 80% band, from the perp's price at that moment. Forecasts are appended to `results/live_forecasts.csv` and committed before the reopen, so the timestamps can be checked against the commit history. `python3 live.py check` compares them with COMEX's first price afterwards. First run: Sunday 20 December 2026. One weekend is a demonstration, not a test.
 
+**Result of the first run.** It was a quiet weekend on the perps and the forecast did not help. Three forecasts were committed before the reopen, at 17:54, 22:00 and 22:51 UTC (see the commit history). The gold perp was flat all weekend, so each forecast said "no real gap": about $3,672, with a band of roughly $3,655 to $3,692. COMEX reopened at $3,683.
+
+| Metal | Final forecast (22:51) | COMEX reopened | Forecast missed by | Assuming no gap missed by | Inside the 80% band |
+|---|---:|---:|---:|---:|---|
+| Gold | 3,671.3 | 3,683 | 31 bp | 23 bp | Yes |
+| Silver | 43.01 | 43.48 | 108 bp | 87 bp | No |
+| Platinum | 1,321.5 | 1,332 | 77 bp | 87 bp | Yes |
+| Copper | 5.464 | 5.48 | 29 bp | 22 bp | Yes |
+
+All four metals reopened higher than the perps implied. The forecast was slightly worse than assuming no gap for gold, silver and copper, and slightly better for platinum. The full output is in `results/live_check_2026-12-20.txt`. This is one weekend, and it fits the timing result above: whatever moved the reopening price was not in the perp ten minutes earlier.
+
 ## Limits
 
 - **Yahoo's COMEX data.** The close of each session's last bar is the official settlement price (fixed at 13:29 to 13:30 New York time for gold), not the last trade at 17:00. So I take COMEX at 16:00 on Friday and subtract the perp's move from 16:00 to 17:00, when both markets were open. Measuring both markets from 16:00 instead gives a higher R² for gold (0.67) and silver (0.62). Yahoo's hourly history also changes slightly between downloads: two downloads an hour apart moved gold's R² by 0.03. Treat the figures as "about".

@@ -1,0 +1,12 @@
+gold      forecast made 2026-12-20 17:54: expected 3671.7 (band 3655.0 to 3692.0); COMEX reopened at 3683 at 23:00 UTC. Miss +30 bp (assuming no gap would have missed by +23 bp). Inside band: True
+gold      forecast made 2026-12-20 22:00: expected 3672.1 (band 3655.5 to 3692.4); COMEX reopened at 3683 at 23:00 UTC. Miss +29 bp (assuming no gap would have missed by +23 bp). Inside band: True
+gold      forecast made 2026-12-20 22:51: expected 3671.3 (band 3654.6 to 3691.5); COMEX reopened at 3683 at 23:00 UTC. Miss +31 bp (assuming no gap would have missed by +23 bp). Inside band: True
+silver    forecast made 2026-12-20 17:54: expected 43.033 (band 42.5336 to 43.4832); COMEX reopened at 43.48 at 23:00 UTC. Miss +103 bp (assuming no gap would have missed by +87 bp). Inside band: True
+silver    forecast made 2026-12-20 22:00: expected 43.024 (band 42.5248 to 43.4742); COMEX reopened at 43.48 at 23:00 UTC. Miss +105 bp (assuming no gap would have missed by +87 bp). Inside band: False
+silver    forecast made 2026-12-20 22:51: expected 43.0131 (band 42.5139 to 43.4631); COMEX reopened at 43.48 at 23:00 UTC. Miss +108 bp (assuming no gap would have missed by +87 bp). Inside band: False
+platinum  forecast made 2026-12-20 17:54: expected 1321.0 (band 1308.5 to 1333.8); COMEX reopened at 1332 at 23:00 UTC. Miss +81 bp (assuming no gap would have missed by +87 bp). Inside band: True
+platinum  forecast made 2026-12-20 22:00: expected 1321.3 (band 1308.7 to 1334.0); COMEX reopened at 1332 at 23:00 UTC. Miss +78 bp (assuming no gap would have missed by +87 bp). Inside band: True
+platinum  forecast made 2026-12-20 22:51: expected 1321.5 (band 1309.0 to 1334.3); COMEX reopened at 1332 at 23:00 UTC. Miss +77 bp (assuming no gap would have missed by +87 bp). Inside band: True
+copper    forecast made 2026-12-20 17:54: expected 5.4633 (band 5.4219 to 5.4982); COMEX reopened at 5.48 at 23:00 UTC. Miss +31 bp (assuming no gap would have missed by +22 bp). Inside band: True
+copper    forecast made 2026-12-20 22:00: expected 5.4626 (band 5.4212 to 5.4976); COMEX reopened at 5.48 at 23:00 UTC. Miss +32 bp (assuming no gap would have missed by +22 bp). Inside band: True
+copper    forecast made 2026-12-20 22:51: expected 5.4642 (band 5.4228 to 5.4992); COMEX reopened at 5.48 at 23:00 UTC. Miss +29 bp (assuming no gap would have missed by +22 bp). Inside band: True
