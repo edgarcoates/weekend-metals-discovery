@@ -91,6 +91,18 @@ def discovery(w):
             "gap_sd_bp": round(w.gap.std() * 1e4)}
 
 
+def timing(w, coin, hours_before=(24, 12, 6, 3, 0)):
+    """When does the information arrive? Repeat the fit using only the perp's move from Friday's close up to
+    a given number of hours BEFORE COMEX reopens. If R-squared is already high a day before, the gap is known
+    early; if it only rises at the end, the gap is priced in the last hours."""
+    perp = perp_closes(coin)
+    out = {}
+    for h in hours_before:
+        early = [np.log(perp.loc[:reopen - pd.Timedelta(hours=h)].iloc[-1] / row.perp_fri) for reopen, row in w.iterrows()]
+        out[h] = round(float(fit(np.array(early), w.gap.values)[2]), 2)
+    return out
+
+
 # --- 2. Sunday-night estimator: expected reopening gap with an 80% band, walk-forward ------------------
 
 def walk_forward(w):

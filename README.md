@@ -2,12 +2,14 @@
 
 *Edgar Coates, December 2026. Data to the weekend of 13 December 2026.*
 
-COMEX metals futures shut on Friday at 17:00 New York time and reopen on Sunday at 18:00. Perpetual futures ("perps") on Hyperliquid trade through the weekend. Two questions:
+COMEX's main metals futures shut on Friday at 17:00 New York time and reopen on Sunday at 18:00. Perpetual futures ("perps") on Hyperliquid trade through the weekend. Two questions:
 
 1. Does the perp's weekend move show where COMEX will reopen?
 2. If it does, can a book that is holding metal use the perp to hedge the gap before COMEX reopens?
 
-**Answer.** Yes to the first for gold and silver, partly for platinum, barely for copper. Mostly no to the second: a hedge put on after a shock removes very little risk once costs are counted, and the market is only deep enough for a few million dollars of gold.
+**Answer.** Yes to the first for gold and silver, partly for platinum, barely for copper. But most of what the perp knows arrives in the final hour before the reopen. Mostly no to the second: a hedge put on after a shock removes very little risk once costs are counted, and the market is only deep enough for a few million dollars of gold.
+
+**Hyperliquid is no longer the only weekend market.** CME's 1-Ounce Gold futures have traded 24/7 since 24 July 2026, and CME announced the same for 100-Ounce Silver futures from 11 September 2026. The gap studied here is on the main contracts (100 oz gold, 5,000 oz silver, and platinum and copper), which still shut. A desk wanting to hedge at the weekend would look at CME's own small contracts first. I have not compared them with the perps: see the parking list.
 
 This extends [AK20061's Hyperliquid weekend hedging study](https://github.com/AK20061/Hyperliquid-weekend-hedging), which asked the same question for oil, gold, silver and platinum on about 24 weekends each. I read their write-up and used their walk-forward idea; none of their code is copied. What is new: about 40 weekends per metal (75 for gold), copper, hedge costs, a shock-triggered hedge, a capacity estimate and a weekday comparison.
 
@@ -18,6 +20,7 @@ For each weekend, `weekend.py` measures two numbers: the perp's move from Friday
 - **Discovery.** A straight-line fit of the gap on the perp move. R² is the share of the gap the perp explains.
 - **Sunday-night estimate.** For each weekend, fit the line on earlier weekends only and forecast this one. The 80% band adds the 10th and 90th percentiles of earlier forecast errors.
 - **Hedge.** Sell (or buy) the perp against the metal held, sized by the slope fitted on earlier weekends, and close it when COMEX reopens. Two versions: every weekend from Friday's close, and only once the perp has moved 0.5% (the "shock" rule, fixed before I looked at any hedge result). Risk is the typical size of the Monday gap result (root mean square).
+- **Timing.** Repeat the fit using only the perp's move up to 24, 12, 6, 3, 2 and 1 hours before the reopen.
 - **Weekdays.** Correlation of each market's return with the other's return one bar earlier, while both are open.
 
 Weekends from 21 September 2026 are "locked": I report them separately as a check. They are not a clean test, because an earlier version of the gold regression had already been run on them.
@@ -38,11 +41,28 @@ Weekends from 21 September 2026 are "locked": I report them separately as a chec
 
 The slopes are below 1: COMEX reopens with about 70% of the gold perp's weekend move, so the perp overshoots. Gold matches the earlier study (their R² was 0.62). Silver does not: they found nothing on about 24 weekends, and on 43 it is clear and the same in both halves of the sample. Platinum's result comes from the first half of its sample (R² 0.39, then 0.08).
 
-**2. On weekdays the perp simply tracks COMEX.** On hourly bars the two move together (correlation 0.97 to 1.00 across the four metals over 168 days) and neither predicts the other's next hour. On 5-minute bars, which only cover 14 days, the perp lags COMEX slightly in gold (0.07), copper (0.09) and platinum (0.14), and not in silver. The weekend is the only time the perp is the place where the price is made.
+**2. Most of it arrives in the final hour.**
 
-**3. The Sunday-night band is too narrow.** For gold (xyz:GOLD) the 80% band is about 104 bp wide and held the reopening gap on 77% of 22 forecast weekends, and on 8 of the 11 locked ones. With PAXG: 71% of 55, and 8 of 11.
+![Share of the gap explained, by hours before the reopen](results/timing.png)
 
-**4. The hedge mostly does not pay.** Gold, after fees, funding and slippage (low to high cost):
+| Share of the gap explained (R²) | 24 hours before | 12 | 6 | 3 | 1 | At the reopen |
+|---|---:|---:|---:|---:|---:|---:|
+| Gold (24 weekends) | 0.11 | 0.28 | 0.20 | 0.25 | 0.27 | 0.75 |
+| Silver (25) | 0.02 | 0.08 | 0.13 | 0.21 | 0.28 | 0.54 |
+| Platinum (24) | 0.00 | 0.03 | 0.05 | 0.03 | 0.03 | 0.14 |
+| Copper (25) | 0.15 | 0.17 | 0.15 | 0.15 | 0.24 | 0.46 |
+
+This uses only the weekends with hourly perp bars (from late May 2026), so the figures differ from the table above. An hour before the reopen the gold perp explains about a quarter of the gap; at the reopen, three quarters. The final hour is when other markets wake up: CME runs a pre-open with an indicative opening price, and (to be checked) currency and spot gold dealing restart on Sunday afternoon New York time. So I cannot tell from this data whether the perp is discovering the price in that hour or reading it from elsewhere. Either way, a hedger has about an hour to act, in a market that trades a median $0.85m of gold in that hour.
+
+It also explains the hedge result below: a hedge put on earlier in the weekend is sized on a signal that explains a quarter of the gap.
+
+Gold's R² was 0.68 on the 24 weekends before CME's 1-ounce contract went 24/7 and 0.50 on the 18 since. The weekends since have also been much quieter (gap standard deviation 37 bp against 81 bp), so this is not evidence that CME's launch changed anything.
+
+**3. On weekdays the perp simply tracks COMEX.** On hourly bars the two move together (correlation 0.97 to 1.00 across the four metals over 168 days) and neither predicts the other's next hour. On 5-minute bars, which only cover 14 days, the perp lags COMEX slightly in gold (0.07), copper (0.09) and platinum (0.14), and not in silver. The weekend is the only time the perp is the place where the price is made.
+
+**4. The Sunday-night band is too narrow.** For gold (xyz:GOLD) the 80% band is about 104 bp wide and held the reopening gap on 77% of 22 forecast weekends, and on 8 of the 11 locked ones. With PAXG: 71% of 55, and 8 of 11.
+
+**5. The hedge mostly does not pay.** Gold, after fees, funding and slippage (low to high cost):
 
 | | xyz:GOLD (22 weekends) | PAXG (55 weekends) |
 |---|---:|---:|
@@ -59,7 +79,11 @@ The slopes are below 1: COMEX reopens with about 70% of the gold perp's weekend 
 - Hedging every weekend removed 39% to 60% of the gap's variance before costs, against 17% in the earlier study's shorter sample. But in the quiet weekends of autumn 2026 the costs were larger than the risk removed, so the hedged book did worse than the unhedged one.
 - The answer depends on the trigger. A 0.25% trigger gave a 17% to 24% cut; 0.75% and 1% gave between −5% and 6%. I fixed 0.5% in advance and report the others for honesty, not as a better rule.
 
-**5. Capacity is small.** xyz:GOLD trades a median $25.1m over a weekend ($7.9m on the quietest). At 10% of volume that is about $2.5m of gold over a whole weekend, and about $0.5m in the two hours after a shock. One COMEX gold contract is 100 ounces, about $0.37m at these prices.
+**6. Capacity is small.** xyz:GOLD trades a median $25.1m over a weekend ($7.9m on the quietest). At 10% of volume that is about $2.5m of gold over a whole weekend, and about $0.5m in the two hours after a shock. One COMEX gold contract is 100 ounces, about $0.37m at these prices.
+
+## A live check
+
+`live.py` turns the fit into a Sunday-night forecast: where each metal should reopen, with the 80% band, from the perp's price at that moment. Forecasts are appended to `results/live_forecasts.csv` and committed before the reopen, so the timestamps can be checked against the commit history. `python3 live.py check` compares them with COMEX's first price afterwards. First run: Sunday 20 December 2026. One weekend is a demonstration, not a test.
 
 ## Limits
 
@@ -73,6 +97,7 @@ The slopes are below 1: COMEX reopens with about 70% of the gold perp's weekend 
 
 ## Parking list (not built)
 
+- CME's own weekend contracts (1-Ounce Gold, 100-Ounce Silver): does the perp or CME's contract call the reopen better, and which is cheaper to hedge on?
 - Order-book depth snapshots at weekends, for a measured slippage figure.
 - Exchange-grade COMEX prints for the 17:00 close and the Sunday open.
 - Oil, where the earlier study found the hedge works.
@@ -83,9 +108,10 @@ The slopes are below 1: COMEX reopens with about 70% of the gold perp's weekend 
 ```bash
 pip install -r requirements.txt
 python3 data.py    # downloads into data/ (not committed)
-python3 run.py     # writes results/results.json and results/weekend_gaps.png
+python3 run.py     # writes results/results.json and the two charts
+python3 live.py    # on a Sunday before the reopen: logs a forecast for each metal
 ```
 
-`data.py` downloads, `weekend.py` is the engine, `run.py` produces every number above. Raw data is public (Hyperliquid's API, Yahoo Finance) and is not stored in this repository.
+`data.py` downloads, `weekend.py` is the engine, `run.py` produces every number above, `live.py` is the Sunday-night forecast. Raw data is public (Hyperliquid's API, Yahoo Finance) and is not stored in this repository.
 
 Written with Claude Code. I set the question and the rules: fix the method before looking at the results, and report what did not work.

@@ -78,6 +78,82 @@
    "weekends_using_2h_or_4h_perp_bars": 15
   }
  },
+ "timing": {
+  "gold": {
+   "weekends": 24,
+   "r2_by_hours_before_reopen": {
+    "24": 0.11,
+    "12": 0.28,
+    "6": 0.2,
+    "3": 0.25,
+    "2": 0.27,
+    "1": 0.27,
+    "0": 0.75
+   },
+   "median_volume_final_hour_musd": 0.85
+  },
+  "silver": {
+   "weekends": 25,
+   "r2_by_hours_before_reopen": {
+    "24": 0.02,
+    "12": 0.08,
+    "6": 0.13,
+    "3": 0.21,
+    "2": 0.22,
+    "1": 0.28,
+    "0": 0.54
+   },
+   "median_volume_final_hour_musd": 1.58
+  },
+  "platinum": {
+   "weekends": 24,
+   "r2_by_hours_before_reopen": {
+    "24": 0.0,
+    "12": 0.03,
+    "6": 0.05,
+    "3": 0.03,
+    "2": 0.02,
+    "1": 0.03,
+    "0": 0.14
+   },
+   "median_volume_final_hour_musd": 0.04
+  },
+  "copper": {
+   "weekends": 25,
+   "r2_by_hours_before_reopen": {
+    "24": 0.15,
+    "12": 0.17,
+    "6": 0.15,
+    "3": 0.15,
+    "2": 0.24,
+    "1": 0.24,
+    "0": 0.46
+   },
+   "median_volume_final_hour_musd": 0.12
+  }
+ },
+ "before_and_after_cme_24_7": {
+  "gold before 2026-07-24": {
+   "weekends": 24,
+   "r2": 0.68,
+   "gap_sd_bp": 81
+  },
+  "gold after 2026-07-24": {
+   "weekends": 18,
+   "r2": 0.5,
+   "gap_sd_bp": 37
+  },
+  "silver before 2026-09-11": {
+   "weekends": 30,
+   "r2": 0.54,
+   "gap_sd_bp": 140
+  },
+  "silver after 2026-09-11": {
+   "weekends": 13,
+   "r2": 0.21,
+   "gap_sd_bp": 62
+  }
+ },
  "weekdays": {
   "gold": {
    "hourly": {

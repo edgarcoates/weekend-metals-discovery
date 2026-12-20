@@ -1,4 +1,4 @@
-"""Run every test and write results/results.json and results/weekend_gaps.png.
+"""Run every test and write results/results.json, results/weekend_gaps.png and results/timing.png.
 
     python3 data.py    # once, to download the raw data into data/
     python3 run.py
@@ -78,9 +78,37 @@ def chart(tables):
     fig.savefig(RESULTS / "weekend_gaps.png", dpi=160)
 
 
+def timing_chart(timing):
+    """R-squared against hours before the reopen, one panel per metal."""
+    fig, axes = plt.subplots(1, 4, figsize=(13, 3.2), sharey=True)
+    for ax, (metal, t) in zip(axes, timing.items()):
+        hours = [int(h) for h in t["r2_by_hours_before_reopen"]]
+        r2 = list(t["r2_by_hours_before_reopen"].values())
+        ax.plot(range(len(hours)), r2, color="#257de0", lw=2, marker="o", markersize=5, markeredgecolor="white")
+        ax.annotate(f"{r2[-1]:.2f}", (len(hours) - 1, r2[-1]), textcoords="offset points", xytext=(-4, 7), ha="right", fontsize=9, color="#191919")
+        ax.annotate(f"{r2[-2]:.2f}", (len(hours) - 2, r2[-2]), textcoords="offset points", xytext=(-4, 7), ha="right", fontsize=9, color="#191919")
+        ax.set_xticks(range(len(hours)), [str(h) for h in hours])
+        ax.set_ylim(0, 0.85)
+        ax.set_title(f"{metal.capitalize()} ({t['weekends']} weekends)", fontsize=10, loc="left", color="#191919")
+        ax.set_xlabel("Hours before COMEX reopens", fontsize=9, color="#666666")
+        ax.tick_params(labelsize=8, colors="#666666")
+        ax.grid(axis="y", color="#eeeeee", lw=0.8)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        for side in ("left", "bottom"):
+            ax.spines[side].set_color("#cccccc")
+    axes[0].set_ylabel("Share of the gap explained (R²)", fontsize=9, color="#666666")
+    fig.suptitle("How early does the perp know? Most of the answer arrives in the final hour", fontsize=11, x=0.01, ha="left", color="#191919")
+    fig.tight_layout()
+    fig.savefig(RESULTS / "timing.png", dpi=160)
+
+
+CME_24_7 = {"gold": "2026-07-24", "silver": "2026-09-11"}   # CME's own small contracts began weekend trading (see README)
+
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)
-    out = {"data_to": None, "locked_from": f"{wk.LOCK:%Y-%m-%d}", "discovery": {}, "weekdays": {}, "gold_hedge": {}}
+    out = {"data_to": None, "locked_from": f"{wk.LOCK:%Y-%m-%d}", "discovery": {}, "timing": {}, "before_and_after_cme_24_7": {},
+           "weekdays": {}, "gold_hedge": {}}
     tables = {}
     for metal, (ticker, coins) in data.METALS.items():
         for coin in coins:
@@ -94,9 +122,19 @@ if __name__ == "__main__":
             out["data_to"] = f"{w.index.max():%Y-%m-%d}"
             if coin.startswith("xyz:"):
                 tables[metal] = (coin, w)
+                # Timing needs hourly perp bars, which only exist for about the last 5,000 hours.
+                hourly = w[w.fri_close_time >= data.perp_candles(coin, "1h").index.min() + pd.Timedelta(hours=2)]
+                volume = wk.perp_dollar_volume(coin)
+                out["timing"][metal] = {"weekends": len(hourly), "r2_by_hours_before_reopen": wk.timing(hourly, coin, (24, 12, 6, 3, 2, 1, 0)),
+                                        "median_volume_final_hour_musd": round(float(np.median([volume.get(t - pd.Timedelta(hours=1), 0) for t in hourly.index])) / 1e6, 2)}
+                if metal in CME_24_7:
+                    for label, part in (("before", w[w.index < CME_24_7[metal]]), ("after", w[w.index >= CME_24_7[metal]])):
+                        out["before_and_after_cme_24_7"][f"{metal} {label} {CME_24_7[metal]}"] = {
+                            "weekends": len(part), "r2": round(wk.fit(part.perp_move.values, part.gap.values)[2], 2), "gap_sd_bp": round(part.gap.std() * 1e4)}
                 out["weekdays"][metal] = {"hourly": wk.weekday_lead_lag(metal, coin, "1h"), "five_minute": wk.weekday_lead_lag(metal, coin, "5m")}
             if metal == "gold":
                 out["gold_hedge"][coin] = hedge_summary(w, coin)
     chart(tables)
+    timing_chart(out["timing"])
     (RESULTS / "results.json").write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps(out, indent=1, default=float))
