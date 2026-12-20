@@ -1,4 +1,4 @@
-"""Run every test and write results/results.json, results/weekend_gaps.png and results/timing.png.
+"""Run every test and write results/results.json, results/weekends.csv and the two charts in results/.
 
     python3 data.py    # once, to download the raw data into data/
     python3 run.py
@@ -136,5 +136,7 @@ if __name__ == "__main__":
                 out["gold_hedge"][coin] = hedge_summary(w, coin)
     chart(tables)
     timing_chart(out["timing"])
+    # One row per weekend and metal: the two percentage moves behind the charts (derived figures, not raw prices).
+    pd.concat([w[["perp_move", "gap"]].mul(100).round(3).assign(metal=metal) for metal, (_, w) in tables.items()]).to_csv(RESULTS / "weekends.csv")
     (RESULTS / "results.json").write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps(out, indent=1, default=float))

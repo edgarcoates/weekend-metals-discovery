@@ -108,7 +108,7 @@ Gold's R² was 0.68 on the 24 weekends before CME's 1-ounce contract went 24/7 a
 ```bash
 pip install -r requirements.txt
 python3 data.py    # downloads into data/ (not committed)
-python3 run.py     # writes results/results.json and the two charts
+python3 run.py     # writes results/results.json, results/weekends.csv and the two charts
 python3 live.py    # on a Sunday before the reopen: logs a forecast for each metal
 ```
 
