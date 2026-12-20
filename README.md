@@ -58,7 +58,7 @@ It also explains the hedge result below: a hedge put on earlier in the weekend i
 
 Gold's R² was 0.68 on the 24 weekends before CME's 1-ounce contract went 24/7 and 0.50 on the 18 since. The weekends since have also been much quieter (gap standard deviation 37 bp against 81 bp), so this is not evidence that CME's launch changed anything.
 
-**3. On weekdays the perp simply tracks COMEX.** On hourly bars the two move together (correlation 0.97 to 1.00 across the four metals over 168 days) and neither predicts the other's next hour. On 5-minute bars, which only cover 14 days, the perp lags COMEX slightly in gold (0.07), copper (0.09) and platinum (0.14), and not in silver. The weekend is the only time the perp is the place where the price is made.
+**3. On weekdays the perp simply tracks COMEX.** On hourly bars the two move together (correlation 0.97 to 1.00 across the four metals over 168 days) and neither predicts the other's next hour. On 5-minute bars, which only cover 14 days, the perp lags COMEX slightly in gold (0.07), copper (0.09) and platinum (0.14), and not in silver. So anything the perp adds, it adds at the weekend.
 
 **4. The Sunday-night band is too narrow.** For gold (xyz:GOLD) the 80% band is about 104 bp wide and held the reopening gap on 77% of 22 forecast weekends, and on 8 of the 11 locked ones. With PAXG: 71% of 55, and 8 of 11.
 
@@ -97,7 +97,7 @@ Gold's R² was 0.68 on the 24 weekends before CME's 1-ounce contract went 24/7 a
 
 ## Parking list (not built)
 
-- CME's own weekend contracts (1-Ounce Gold, 100-Ounce Silver): does the perp or CME's contract call the reopen better, and which is cheaper to hedge on?
+- CME's own weekend contracts (1-Ounce Gold, 100-Ounce Silver): does the perp or CME's contract call the reopen better, and which is cheaper to hedge on? I tried this with Yahoo's hourly series for the 1-ounce contract and dropped it. On about half the weekends that series sat tens of basis points away from the main contract for hours after both were open again, which two contracts for the same month on the same exchange cannot do. It looks like a contract-month mismatch in Yahoo's continuous series. The comparison needs CME's own data by contract month.
 - Order-book depth snapshots at weekends, for a measured slippage figure.
 - Exchange-grade COMEX prints for the 17:00 close and the Sunday open.
 - Oil, where the earlier study found the hedge works.
