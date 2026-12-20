@@ -1,0 +1,295 @@
+{
+ "data_to": "2026-12-13",
+ "locked_from": "2026-09-21",
+ "discovery": {
+  "gold (PAXG)": {
+   "weekends": 75,
+   "first": "2025-03-30",
+   "slope": 0.6,
+   "t": 7.9,
+   "r2": 0.46,
+   "r2_without_two_biggest": 0.43,
+   "r2_measured_from_4pm": 0.51,
+   "same_direction_pct": 67,
+   "gap_sd_bp": 57,
+   "r2_first_half": 0.3,
+   "r2_second_half": 0.55,
+   "median_weekend_volume_musd": 1.8,
+   "weekends_using_2h_or_4h_perp_bars": 51
+  },
+  "gold (xyz:GOLD)": {
+   "weekends": 42,
+   "first": "2025-12-28",
+   "slope": 0.73,
+   "t": 8.1,
+   "r2": 0.62,
+   "r2_without_two_biggest": 0.58,
+   "r2_measured_from_4pm": 0.67,
+   "same_direction_pct": 79,
+   "gap_sd_bp": 66,
+   "r2_first_half": 0.67,
+   "r2_second_half": 0.55,
+   "median_weekend_volume_musd": 25.1,
+   "weekends_using_2h_or_4h_perp_bars": 18
+  },
+  "silver (xyz:SILVER)": {
+   "weekends": 43,
+   "first": "2025-12-28",
+   "slope": 0.68,
+   "t": 6.0,
+   "r2": 0.47,
+   "r2_without_two_biggest": 0.51,
+   "r2_measured_from_4pm": 0.62,
+   "same_direction_pct": 70,
+   "gap_sd_bp": 122,
+   "r2_first_half": 0.52,
+   "r2_second_half": 0.48,
+   "median_weekend_volume_musd": 24.6,
+   "weekends_using_2h_or_4h_perp_bars": 18
+  },
+  "platinum (xyz:PLATINUM)": {
+   "weekends": 38,
+   "first": "2026-02-01",
+   "slope": 0.86,
+   "t": 3.9,
+   "r2": 0.29,
+   "r2_without_two_biggest": 0.3,
+   "r2_measured_from_4pm": 0.27,
+   "same_direction_pct": 63,
+   "gap_sd_bp": 101,
+   "r2_first_half": 0.39,
+   "r2_second_half": 0.08,
+   "median_weekend_volume_musd": 0.6,
+   "weekends_using_2h_or_4h_perp_bars": 14
+  },
+  "copper (xyz:COPPER)": {
+   "weekends": 40,
+   "first": "2026-01-25",
+   "slope": 0.25,
+   "t": 2.2,
+   "r2": 0.11,
+   "r2_without_two_biggest": 0.2,
+   "r2_measured_from_4pm": 0.15,
+   "same_direction_pct": 70,
+   "gap_sd_bp": 64,
+   "r2_first_half": 0.12,
+   "r2_second_half": 0.4,
+   "median_weekend_volume_musd": 2.5,
+   "weekends_using_2h_or_4h_perp_bars": 15
+  }
+ },
+ "weekdays": {
+  "gold": {
+   "hourly": {
+    "bars": 3032,
+    "days": 168,
+    "same_bar": 0.99,
+    "perp_follows_comex": -0.01,
+    "comex_follows_perp": -0.01
+   },
+   "five_minute": {
+    "bars": 3164,
+    "days": 14,
+    "same_bar": 0.97,
+    "perp_follows_comex": 0.07,
+    "comex_follows_perp": 0.03
+   }
+  },
+  "silver": {
+   "hourly": {
+    "bars": 3028,
+    "days": 168,
+    "same_bar": 1.0,
+    "perp_follows_comex": -0.02,
+    "comex_follows_perp": -0.01
+   },
+   "five_minute": {
+    "bars": 3164,
+    "days": 14,
+    "same_bar": 0.99,
+    "perp_follows_comex": 0.03,
+    "comex_follows_perp": 0.04
+   }
+  },
+  "platinum": {
+   "hourly": {
+    "bars": 3025,
+    "days": 168,
+    "same_bar": 0.97,
+    "perp_follows_comex": -0.01,
+    "comex_follows_perp": -0.0
+   },
+   "five_minute": {
+    "bars": 3155,
+    "days": 14,
+    "same_bar": 0.79,
+    "perp_follows_comex": 0.14,
+    "comex_follows_perp": -0.0
+   }
+  },
+  "copper": {
+   "hourly": {
+    "bars": 3019,
+    "days": 168,
+    "same_bar": 0.97,
+    "perp_follows_comex": -0.02,
+    "comex_follows_perp": -0.04
+   },
+   "five_minute": {
+    "bars": 3162,
+    "days": 14,
+    "same_bar": 0.91,
+    "perp_follows_comex": 0.09,
+    "comex_follows_perp": 0.03
+   }
+  }
+ },
+ "gold_hedge": {
+  "PAXG": {
+   "forecast_weekends": 55,
+   "locked_weekends": 11,
+   "band": {
+    "inside_pct": 71,
+    "locked_inside": "8 of 11",
+    "median_width_bp": 74.7
+   },
+   "typical_gap_bp": 59.4,
+   "hedged_every_weekend": {
+    "risk_cut_pct_before_costs": 22.1,
+    "gap_variance_removed_pct_before_costs": 39,
+    "cost_bp_low_high": [
+     10.0,
+     18.6
+    ],
+    "risk_cut_pct_low_high_cost": [
+     20.3,
+     16.0
+    ],
+    "locked_risk_cut_pct_low_high_cost": [
+     -22.3,
+     -36.5
+    ]
+   },
+   "shock_hedge": {
+    "trigger_bp": 50.0,
+    "fired": "21 of 55",
+    "avg_hours_held": 29.1,
+    "avg_hedge_ratio": 0.51,
+    "cost_bp_low_high": [
+     8.6,
+     16.7
+    ],
+    "risk_cut_pct_low_high_cost": [
+     6.8,
+     5.6
+    ],
+    "risk_cut_pct_on_fired_weekends": [
+     13.1,
+     10.7
+    ],
+    "locked": {
+     "fired": "4 of 11",
+     "risk_cut_pct_low_high_cost": [
+      15.0,
+      8.2
+     ]
+    },
+    "other_triggers_not_chosen": {
+     "25bp": {
+      "fired": 45,
+      "risk_cut_pct_low_cost": 16.6
+     },
+     "75bp": {
+      "fired": 12,
+      "risk_cut_pct_low_cost": 6.2
+     },
+     "100bp": {
+      "fired": 7,
+      "risk_cut_pct_low_cost": 4.2
+     }
+    }
+   },
+   "capacity": {
+    "weekends_with_hourly_volume": 24,
+    "median_weekend_volume_musd": 1.8,
+    "smallest_weekend_volume_musd": 1.1,
+    "at_10pct_of_weekend_volume_musd": 0.2,
+    "median_volume_2h_after_trigger_musd": 0.5,
+    "at_10pct_of_2h_after_trigger_musd": 0.05
+   }
+  },
+  "xyz:GOLD": {
+   "forecast_weekends": 22,
+   "locked_weekends": 11,
+   "band": {
+    "inside_pct": 77,
+    "locked_inside": "8 of 11",
+    "median_width_bp": 103.8
+   },
+   "typical_gap_bp": 59.1,
+   "hedged_every_weekend": {
+    "risk_cut_pct_before_costs": 37.1,
+    "gap_variance_removed_pct_before_costs": 60,
+    "cost_bp_low_high": [
+     19.3,
+     31.3
+    ],
+    "risk_cut_pct_low_high_cost": [
+     29.0,
+     17.7
+    ],
+    "locked_risk_cut_pct_low_high_cost": [
+     -19.5,
+     -44.6
+    ]
+   },
+   "shock_hedge": {
+    "trigger_bp": 50.0,
+    "fired": "6 of 22",
+    "avg_hours_held": 20.0,
+    "avg_hedge_ratio": 0.75,
+    "cost_bp_low_high": [
+     19.1,
+     31.1
+    ],
+    "risk_cut_pct_low_high_cost": [
+     3.4,
+     1.0
+    ],
+    "risk_cut_pct_on_fired_weekends": [
+     24.2,
+     6.7
+    ],
+    "locked": {
+     "fired": "4 of 11",
+     "risk_cut_pct_low_high_cost": [
+      17.8,
+      4.3
+     ]
+    },
+    "other_triggers_not_chosen": {
+     "25bp": {
+      "fired": 16,
+      "risk_cut_pct_low_cost": 24.4
+     },
+     "75bp": {
+      "fired": 2,
+      "risk_cut_pct_low_cost": -4.5
+     },
+     "100bp": {
+      "fired": 1,
+      "risk_cut_pct_low_cost": -1.0
+     }
+    }
+   },
+   "capacity": {
+    "weekends_with_hourly_volume": 24,
+    "median_weekend_volume_musd": 25.1,
+    "smallest_weekend_volume_musd": 7.9,
+    "at_10pct_of_weekend_volume_musd": 2.5,
+    "median_volume_2h_after_trigger_musd": 4.7,
+    "at_10pct_of_2h_after_trigger_musd": 0.47
+   }
+  }
+ }
+}
