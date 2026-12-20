@@ -94,7 +94,7 @@ Gold's R² was 0.68 on the 24 weekends before CME's 1-ounce contract went 24/7 a
 | Platinum | 1,321.5 | 1,332 | 77 bp | 87 bp | Yes |
 | Copper | 5.464 | 5.48 | 29 bp | 22 bp | Yes |
 
-All four metals reopened higher than the perps implied. The forecast was slightly worse than assuming no gap for gold, silver and copper, and slightly better for platinum. The full output is in `results/live_check_2026-12-20.txt`. This is one weekend, and it fits the timing result above: whatever moved the reopening price was not in the perp ten minutes earlier.
+All four metals reopened higher than the perps implied. The forecast was slightly worse than assuming no gap for gold, silver and copper, and slightly better for platinum. The full output is in `results/live_check_2026-12-20.txt`. This is one weekend. Whatever moved the reopening price was not in the perp ten minutes earlier.
 
 ## Limits
 
